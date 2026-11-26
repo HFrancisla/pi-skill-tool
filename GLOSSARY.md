@@ -20,9 +20,9 @@ _Avoid_: Fake skill, mock skill, pseudo skill
 A physical skill marked with `disable-model-invocation: true`, invocable solely by the human via `/skill:name` and excluded from model prompt listings.
 _Avoid_: Private skill, internal skill, user-only skill
 
-**Prompt Transformation Pipeline**:
-The text rewriting pipeline that converts Pi's path-based skill prompt into a name-based catalog, stripping `<location>` tags and sinking documentation blocks into virtual skills.
-_Avoid_: Prompt compiler, prompt patcher, prompt middleware
+**Structured Prompt Transformation**:
+The section-level transformation that converts Pi's structured skill prompt into an exact-name catalog, strips `<location>` entries and the redundant path rule, and sinks Pi documentation into the `pi-docs` virtual skill.
+_Avoid_: Prompt compiler, prompt patcher, text-rewrite compatibility layer
 
 **Base Directory**:
 The absolute directory path of a physical skill provided at the head of tool execution output to enable relative path resolution.

@@ -1,17 +1,18 @@
 # pi-skill-tool
 
-A pi extension that adds a Claude Code-style `skill` tool for loading additional skills by name.
+A pi extension that adds a Claude Code-style `skill` tool for loading additional skills by exact name.
 
 ## What It Does
 
 - Registers `skill({ name })` for model-driven skill loading and skill-to-skill delegation.
 - Preserves pi's native `/skill:name` command. User-invoked skills are expanded by pi before the model runs.
 - Prevents the tool from rereading a skill that was already expanded by `/skill:name` or loaded earlier in the same turn.
-- Rewrites the model-facing skill catalog to point at the `skill` tool instead of direct file reads.
-- Removes redundant skill file locations from the model-facing catalog.
-- Exposes pi's built-in documentation as an in-memory `pi-docs` skill when available.
+- Rewrites pi's model-facing skill catalog to use the `skill` tool instead of direct file reads.
+- Removes skill file locations and the now-redundant relative-path rule from that catalog.
+- Exposes pi's built-in documentation as an in-memory `pi-docs` skill when the structured documentation section is available.
+- Enforces pi's `disable-model-invocation` visibility rule.
 
-The extension does not change the contents of a skill. It strips frontmatter when returning a skill body and adds its base directory so relative paths in that body can be resolved.
+The extension uses pi's current structured system-prompt API and official skill/frontmatter helpers. Physical skill results include the skill's base directory so relative references remain usable.
 
 ## Install
 
@@ -29,14 +30,14 @@ User-invoked skill:
 /skill:grill-with-docs
 ```
 
-Pi expands the command into the full skill block before sending the turn to the model. The model can then follow that skill and load additional skills it names:
+Pi expands the command before the model runs. The model can then follow that skill and load additional skills it names:
 
 ```text
 skill({"name":"grilling"})
 skill({"name":"domain-modeling"})
 ```
 
-The `skill` tool accepts one exact skill name:
+The `skill` tool accepts one exact, case-sensitive skill name:
 
 ```json
 {
@@ -44,11 +45,7 @@ The `skill` tool accepts one exact skill name:
 }
 ```
 
-The tool keeps pi's visibility rules:
-
-- A normal skill can be loaded by the model when its description matches the task.
-- A skill with `disable-model-invocation: true` can be activated by the user with `/skill:name`, but cannot be loaded by the model before that explicit activation.
-- A repeated request for a skill already loaded in the current turn returns `already-loaded` and does not reread the file.
+A normal skill can be loaded by the model when its description matches the task. A skill with `disable-model-invocation: true` remains user-only through `/skill:name`. A repeated request for a skill already loaded in the current turn returns `already-loaded` without rereading the file.
 
 ## Tool Contract
 
@@ -57,24 +54,22 @@ description: Load a skill's full instructions and workflow by exact name.
 parameter:  { name: string }
 ```
 
-A physical skill result contains its instructions and base directory. The virtual `pi-docs` skill is returned from memory and does not require a skill file.
+A physical skill result contains its instructions and base directory. The virtual `pi-docs` skill is served from memory and does not require a skill file.
 
 ## Development
 
+The current implementation is validated against `@earendil-works/pi-coding-agent` 1.6.1. Pi and TypeBox remain host-provided peer dependencies at runtime; matching development dependencies are installed locally for reproducible type checking.
+
 ```bash
 npm install
-npm test
-npm run typecheck
+npm run check
 npm pack --dry-run
 ```
 
-`npm run typecheck` resolves the installed pi SDK from the `pi` executable, the global npm root, or local `node_modules`.
-
 ## Release
 
-Check the package contents before publishing:
-
 ```bash
+npm run check
 npm pack --dry-run
 npm publish --access public
 ```

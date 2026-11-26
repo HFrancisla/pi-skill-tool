@@ -46,7 +46,8 @@
   "scripts": {
     "typecheck": "tsc --noEmit",
     "test": "node --test",
-    "check": "npm run typecheck && npm test"
+    "check": "npm run typecheck && npm test",
+    "verify": "npm run check"
   },
   "publishConfig": {
     "access": "public"

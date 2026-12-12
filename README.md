@@ -58,7 +58,7 @@ A physical skill result contains its instructions and base directory. The virtua
 
 ## Development
 
-The current implementation is validated against `@earendil-works/pi-coding-agent` 1.6.1. Pi and TypeBox remain host-provided peer dependencies at runtime; matching development dependencies are installed locally for reproducible type checking.
+Pi and TypeBox remain host-provided peer dependencies at runtime; matching development dependencies are installed locally for reproducible type checking.
 
 ```bash
 npm install

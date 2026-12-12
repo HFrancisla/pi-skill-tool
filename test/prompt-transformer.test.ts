@@ -31,7 +31,7 @@ function makeSkill(name: string, disableModelInvocation = false): Skill {
 
 describe("transformSkillSection", () => {
 	for (const reader of ["read", "bash", "indirect"] as const) {
-		test(`transforms Pi 1.6.1 skill catalog for ${reader} reader`, () => {
+		test(`transforms Pi 1.10.0 skill catalog for ${reader} reader`, () => {
 			const content = formatSkillsForPrompt([makeSkill("code-review")], reader).trim();
 			const result = transformSkillSection(content, true);
 

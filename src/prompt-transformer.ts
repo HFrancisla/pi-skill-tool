@@ -94,7 +94,7 @@ export function transformSkillSection(
 		warnings.push({
 			code: "instruction-not-found",
 			message:
-				"未找到 Pi 1.6.1 的 skill 加载指令；未改写该指令，其余已识别的 skills 结构仍按当前规则处理。",
+				"未找到 Pi 的 skill 加载指令；未改写该指令，其余已识别的 skills 结构仍按当前规则处理。",
 		});
 	}
 
@@ -106,7 +106,7 @@ export function transformSkillSection(
 	if (!catalogMatch) {
 		warnings.push({
 			code: "catalog-not-found",
-			message: "未找到 Pi 1.6.1 的 <available_skills> 目录；已保留未识别内容。",
+			message: "未找到 Pi 的 <available_skills> 目录；已保留未识别内容。",
 		});
 		return {
 			content: transformed,
@@ -156,7 +156,7 @@ export function transformSystemPromptSections(
 		if (docs === null) {
 			warnings.push({
 				code: "docs-section-malformed",
-				message: "Pi 的 docs section 结构与 1.6.1 不一致；已保留该 section。",
+				message: "Pi 的 docs section 结构与当前预期不一致；已保留该 section。",
 			});
 		} else {
 			capturedDocs = docs.trim();
@@ -170,7 +170,7 @@ export function transformSystemPromptSections(
 		if (skills === null) {
 			warnings.push({
 				code: "skills-section-malformed",
-				message: "Pi 的 skills section 结构与 1.6.1 不一致；已保留该 section。",
+				message: "Pi 的 skills section 结构与当前预期不一致；已保留该 section。",
 			});
 		} else {
 			const result = transformSkillSection(skills, capturedDocs !== null);

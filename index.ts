@@ -87,7 +87,7 @@ export default function skillTool(pi: ExtensionAPI) {
 			if (hasVisibleSkills) {
 				warnOnce(
 					"skills-section-missing",
-					"未找到 Pi 1.6.1 的 skills section；已保留系统提示，skill 工具仍可按名称工作。",
+					"未找到 Pi 的 skills section；已保留系统提示，skill 工具仍可按名称工作。",
 					ctx,
 				);
 			} else if (catalog.getCapturedDocs() !== null) {
